@@ -1,0 +1,8 @@
+{
+  "appId": "com.mergifystudios.thumblog",
+  "appName": "ThumbLog",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
