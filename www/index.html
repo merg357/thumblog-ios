@@ -260,7 +260,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid color-mix(in srgb, var
   <div class="glyph" id="hdr-glyph"></div>
   <div><h1>ThumbLog</h1><div class="sub" id="hdr-sub">Plant care, remembered</div></div>
   <div class="sp"></div>
-  <span class="prochip free" id="hdr-pro">FREE</span>
+  <span class="prochip" id="hdr-pro">INCLUDED</span>
 </header>
 <main>
   <section class="view" id="view-home"></section>
@@ -341,8 +341,7 @@ const BUILTIN = [
 ];
 const CUSTOM_ICONS = ['sprout','sun','sparkles','scissors','star','droplet','leaf','clock'];
 let S = load();
-let pro = false;
-try { pro = localStorage.getItem(PROKEY) === '1'; } catch(e) {}
+let pro = true; /* FULL EDITION (2026-12-17): $0.99 paid-upfront, everything included */
 function seed(){ return { v:1, plants:[], tasks:[], customTypes:[], log:[], photos:[],
   settings:{ remindTime:'09:00', theme:'dark' }, taskAlarm:{}, nextAlarmId:6001, promo:null, promoAtt:{n:0, until:0} }; }
 function load(){ try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); if (o && o.v === 1) return Object.assign(seed(), o); } } catch(e) {} return seed(); }
@@ -470,14 +469,14 @@ function go(v, pid){
   document.getElementById('fab').classList.toggle('on', v === 'plants' || v === 'today');
   document.getElementById('hdr-sub').textContent =
     v === 'today' ? new Date().toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'}) :
-    v === 'plants' ? 'Your collection' : v === 'journal' ? 'The growth story' : v === 'more' ? 'Pro, reminders & your data' : 'Plant care, remembered';
+    v === 'plants' ? 'Your collection' : v === 'journal' ? 'The growth story' : v === 'more' ? 'Reminders & your data' : 'Plant care, remembered';
   render();
   window.scrollTo(0, 0);
   notifyBackState();
 }
 function render(){
-  document.getElementById('hdr-pro').textContent = pro ? 'PRO' : 'FREE';
-  document.getElementById('hdr-pro').className = 'prochip' + (pro ? '' : ' free');
+  document.getElementById('hdr-pro').textContent = 'INCLUDED';
+  document.getElementById('hdr-pro').className = 'prochip';
   if (view === 'home') rHome(); else if (view === 'today') rToday(); else if (view === 'plants') rPlants();
   else if (view === 'journal') rJournal(); else if (view === 'more') rMore();
   else if (view === 'plant') rPlant();
@@ -517,8 +516,8 @@ function rHome(){
     ['Read the board each morning', '<b>Today</b> shows what\u2019s overdue, what\u2019s due, and what\u2019s already done \u2014 the ring fills as you go.'],
     ['Tap the green check', 'Care done, one tap \u2014 or clear the whole board at once. Log it late and the next due date counts from the day you actually did it.'],
     ['Turn on reminders', 'In <b>More</b>, switch notifications on and pick your hour. ThumbLog nudges you the day care is due.'],
-    ['Watch them grow', 'Add dated photos to a plant\u2019s journal and scroll a whole season of growth in one screen. <span class="protag">PRO</span>'],
-    ['Keep your records yours', 'Export the care log as CSV, or back everything up \u2014 photos included \u2014 and restore it on a new phone. <span class="protag">PRO</span>']
+    ['Watch them grow', 'Add dated photos to a plant\u2019s journal and scroll a whole season of growth in one screen.'],
+    ['Keep your records yours', 'Export the care log as CSV, or back everything up \u2014 photos included \u2014 and restore it on a new phone.']
   ];
   el.innerHTML =
     '<div class="lhero"><div class="lmark">' + ic('leaf', 40) + '</div>' +
@@ -538,19 +537,18 @@ function rHome(){
     '<div class="sec-title">What ThumbLog does</div>' +
     '<div class="featcard"><p class="small" style="margin:0;line-height:1.65">Add your plants, tell ThumbLog how each one likes to be cared for, and it keeps the schedule. Your morning list is already made: what\u2019s overdue, what\u2019s due today, what\u2019s done. One tap logs the care. That\u2019s the whole job \u2014 <b>no account, no ads, no subscription</b>, and the app has no internet permission, so nothing about your plants ever leaves this phone unless you export it yourself.</p></div>' +
     '<div class="sec-title">What\u2019s inside</div>' +
-    '<div class="featcard"><div class="fh"><h3>Free</h3><span class="tag">FOREVER</span></div><ul>' +
-      '<li><b>Up to 3 plants</b> \u2014 names, rooms, notes, cover photos</li>' +
+    '<div class="featcard"><div class="fh"><h3>Included</h3><span class="tag">FULL EDITION</span></div><ul>' +
+      '<li><b>Every plant</b> \u2014 names, rooms, notes, cover photos</li>' +
       '<li><b>Full care schedules</b> \u2014 water, fertilize, mist, rotate, repot, at your intervals</li>' +
       '<li><b>The due board + reminders</b> \u2014 today\u2019s list and a nudge at your hour</li>' +
       '<li><b>Care log &amp; history</b> \u2014 every care, dated, per plant</li>' +
       '<li><b>Log it when it happened</b> \u2014 backdate a care, snooze a due task, or clear the whole board in one tap</li></ul></div>' +
-    '<div class="featcard pro"><div class="fh"><h3>Pro</h3><span class="tag">$0.99 \u00b7 ONCE</span></div><ul>' +
+    '<div class="featcard pro"><div class="fh"><h3>Also included</h3><span class="tag">FULL EDITION</span></div><ul>' +
       '<li><b>Unlimited plants</b> \u2014 the whole jungle, not just the shelf</li>' +
       '<li><b>Photo journal</b> \u2014 the dated growth timeline for every plant</li>' +
       '<li><b>Custom care types</b> \u2014 prune, propagate, check roots: your words</li>' +
       '<li><b>CSV export + backup/restore</b> \u2014 your records, portable, photos included</li></ul>' +
-      (pro ? '<p class="cap" style="color:var(--primary);margin:12px 0 0;font-weight:700">Pro is on \u2014 thank you. Everything above is unlocked.</p>'
-           : '<button class="btn primary block" data-act="goto-pro" style="margin-top:12px">See Pro</button>') + '</div>' +
+      '<p class="cap" style="color:var(--primary);margin:12px 0 0;font-weight:700">Everything above is included — no in-app purchases, nothing held back.</p>' + '</div>' +
     '<div class="sec-title">How to use ThumbLog</div>' +
     '<div class="featcard"><div class="steps">' +
       steps.map((s, i) => '<div class="step"><div class="sn">' + (i + 1) + '</div><div><div class="st">' + s[0] + '</div><div class="sd">' + s[1] + '</div></div></div>').join('') +
@@ -606,10 +604,6 @@ function rPlants(){
         '<div class="pn">' + esc(p.name) + '</div><div class="pr">' + esc(p.room || 'Somewhere sunny') + '</div>' +
         '<div class="pd ' + st.cls + '">' + ic(st.cls === 'over' ? 'bell' : st.cls === 'today' ? 'clock' : 'check', 13) + esc(st.text) + '</div></div></button>';
     }).join('') + '</div>';
-    if (!pro && ps.length >= FREE_PLANTS)
-      h += '<div class="lockcard" style="margin-top:14px"><h3 style="font-family:var(--display)">That\u2019s the free shelf \u2014 ' + FREE_PLANTS + ' plants</h3>' +
-        '<p class="muted small" style="margin:6px 0 14px">Pro holds the whole jungle: unlimited plants, the photo journal, custom care types and exports. One payment, ' + (billingPrice() || '$0.99') + ', forever.</p>' +
-        '<button class="btn primary" data-act="goto-pro">See Pro</button></div>';
   }
   const arch = S.plants.filter(p => p.archived);
   if (arch.length) h += '<div class="sec-title">Archived</div><div class="card">' + arch.map(p =>
@@ -631,13 +625,6 @@ function photoGridHTML(photos){
 }
 function rJournal(){
   const el = $main.journal;
-  if (!pro) {
-    el.innerHTML = '<div class="lockcard" style="margin-top:14px"><div class="art" style="color:var(--primary);margin-bottom:10px">' + ic('image', 46) + '</div>' +
-      '<h3 style="font-family:var(--display)">The growth story is a Pro thing</h3>' +
-      '<p class="muted small" style="margin:6px auto 14px;max-width:320px">A dated photo journal for every plant \u2014 the new leaf in March, the repot in June, the first flower. Watch a year of growing scroll by. Pro is one payment of ' + (billingPrice() || '$0.99') + ', no subscription.</p>' +
-      '<button class="btn primary" data-act="goto-pro">See Pro</button></div>';
-    return;
-  }
   if (!S.photos.length) {
     el.innerHTML = '<div class="card empty" style="margin-top:14px"><div class="art">' + ic('camera', 48) + '</div>' +
       '<h3>No photos yet</h3><p>Open any plant and add its first portrait. Future you will scroll this like a baby book.</p>' +
@@ -646,28 +633,12 @@ function rJournal(){
   }
   el.innerHTML = photoGridHTML(S.photos);
 }
-function billingPrice(){ try { if (window.__billing && window.__billing.price) return window.__billing.price; } catch(e) {} return ''; }
 function rMore(){
   const el = $main.more, st = nb('notifStatus', 'granted');
-  let proHTML;
-  if (pro) {
-    proHTML = '<div class="procard"><h3>ThumbLog Pro is on</h3><p class="muted small" style="margin-top:6px">Unlimited plants, photo journal, custom care types, CSV export and backup \u2014 paid once, yours forever. Thank you.</p>' +
-      '<div class="kvrow" style="margin-top:10px"><div class="grow"><div class="t1">Unlock</div></div><span class="pill" style="background:var(--primary-dim);color:var(--primary)">' + 'Pro \u2014 App Store purchase' + '</span></div></div>';
-  } else {
-    const bp = billingPrice();
-    proHTML = '<div class="procard" id="procard"><h3>The big plant apps charge $35.99\u2013$47.99 <span class="muted">every year</span>.<br>ThumbLog Pro is ' + (bp || '$0.99') + ' <span class="muted">once</span>.</h3>' +
-      '<ul><li><b>Unlimited plants</b> \u2014 free stops at ' + FREE_PLANTS + '</li>' +
-      '<li><b>Photo journal</b> \u2014 dated growth timelines per plant</li>' +
-      '<li><b>Custom care types</b> \u2014 prune, propagate, whatever your plants need</li>' +
-      '<li><b>CSV export + backup/restore</b> \u2014 your records, portable</li></ul>' +
-      '<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px"><span class="price num">' + (bp || '$0.99') + '</span><span class="muted small">one-time · no subscription · no account</span></div>' +
-      '<button class="btn primary block" data-act="buy">Unlock Pro</button>' +
-      '<button class="btn quiet block" data-act="restore-purchase" style="margin-top:6px">Restore purchase</button>' +
-      '<div class="cap muted" id="billing-note" style="margin-top:8px;text-align:center"></div>' +
-      '</div>';
-  }
+  const proHTML = '<div class="procard" id="procard"><h3>ThumbLog — Full Edition</h3><p class="muted small" style="margin-top:6px">Everything is included: unlimited plants, the photo journal, custom care types, CSV export and backup. No in-app purchases, nothing held back.</p>' +
+      '<div class="kvrow" style="margin-top:10px"><div class="grow"><div class="t1">Edition</div></div><span class="pill" style="background:var(--primary-dim);color:var(--primary)">' + 'Full — everything included' + '</span></div></div>';
   el.innerHTML =
-    '<div class="sec-title" style="margin-top:16px">ThumbLog Pro</div>' + proHTML +
+    '<div class="sec-title" style="margin-top:16px">ThumbLog — Full Edition</div>' + proHTML +
     '<div class="sec-title">Reminders</div><div class="card">' +
       '<div class="kvrow"><div class="grow"><div class="t1">Notifications</div><div class="t2">' +
         (st === 'granted' ? 'On \u2014 care reminders can reach you' : 'Off \u2014 reminders can\u2019t reach you yet') + '</div></div>' +
@@ -676,11 +647,11 @@ function rMore(){
         '<input type="time" id="remind-time" value="' + esc(S.settings.remindTime) + '" style="width:118px;min-height:44px"></div>' +
       '<p class="cap muted" style="margin:10px 2px 2px">Reminders are armed when you open ThumbLog and re-armed whenever anything changes. Restart your phone? Open ThumbLog once and they\u2019re set again. Each schedule has its own reminder switch on the plant\u2019s page.</p></div>' +
     '<div class="sec-title">Your data</div><div class="card">' +
-      '<div class="kvrow"><div class="grow"><div class="t1">Export care log (CSV)</div><div class="t2">Every plant, every task, every date' + (pro ? '' : ' · Pro') + '</div></div>' +
+      '<div class="kvrow"><div class="grow"><div class="t1">Export care log (CSV)</div><div class="t2">Every plant, every task, every date' + '</div></div>' +
         '<button class="btn ghost sm" data-act="export-csv">' + ic('download', 17) + 'Export</button></div>' +
-      '<div class="kvrow"><div class="grow"><div class="t1">Back up everything</div><div class="t2">Plants, schedules, history and photos in one file' + (pro ? '' : ' · Pro') + '</div></div>' +
+      '<div class="kvrow"><div class="grow"><div class="t1">Back up everything</div><div class="t2">Plants, schedules, history and photos in one file' + '</div></div>' +
         '<button class="btn ghost sm" data-act="backup">' + ic('download', 17) + 'Back up</button></div>' +
-      '<div class="kvrow"><div class="grow"><div class="t1">Restore a backup</div><div class="t2">Replaces what\u2019s here now' + (pro ? '' : ' · Pro') + '</div></div>' +
+      '<div class="kvrow"><div class="grow"><div class="t1">Restore a backup</div><div class="t2">Replaces what\u2019s here now' + '</div></div>' +
         '<button class="btn ghost sm" data-act="restore">' + ic('upload', 17) + 'Restore</button></div>' +
       '<div class="kvrow"><div class="grow"><div class="t1">Erase all data</div><div class="t2">Plants, photos and history \u2014 gone from this phone</div></div>' +
         '<button class="btn sm" style="background:var(--danger-dim);color:var(--danger)" data-act="erase-all">Erase</button></div></div>' +
@@ -689,18 +660,9 @@ function rMore(){
       '<button data-act="theme" data-id="light" class="' + (S.settings.theme === 'light' ? 'sel' : '') + '">Light</button></div></div></div>' +
     '<div class="sec-title">About</div><div class="card"><p class="small" style="margin:2px 0 8px"><b>ThumbLog 1.0.0</b> · Mergify Studios</p>' +
       '<p class="cap muted" style="margin:0;line-height:1.65">ThumbLog never identifies plants and never diagnoses problems \u2014 you name your plants, and ThumbLog remembers the routine you set. No account, no ads, no subscription. The app has no internet permission: your plants, photos and history cannot leave this phone unless you export them yourself.</p></div>';
-  const bn = document.getElementById('billing-note');
-  if (bn && window.__billing) bn.textContent = billingNote();
   const rt = document.getElementById('remind-time');
   if (rt) rt.addEventListener('change', () => { S.settings.remindTime = rt.value || '09:00'; save(); toast('Reminders set for ' + rt.value); });
 }
-function billingNote(){
-  const b = window.__billing; if (!b) return '';
-  if (b.status === 'ready') return '';
-  if (b.status === 'unavailable') return 'The App Store isn\u2019t reachable on this device, so checkout is unavailable here.';
-  return 'Connecting to the App Store\u2026';
-}
-
 /* ================= plant detail ================= */
 function rPlant(){
   const el = $main.plant, p = plantById(currentPlant);
@@ -731,16 +693,11 @@ function rPlant(){
   }).join('') + '</div>';
   else h += '<div class="card"><p class="small muted" style="margin:2px">No schedule yet. Add one and ThumbLog starts remembering.</p></div>';
   h += '<button class="btn ghost block" data-act="add-task" data-id="' + p.id + '" style="margin-top:12px">' + ic('plus', 18) + ' Add a care schedule</button>';
-  h += '<div class="sec-title">Photo journal' + (pro ? '' : ' · Pro') + '</div>';
-  if (!pro) {
-    h += '<div class="lockcard"><p class="small muted" style="margin:0 0 12px">Dated photos of ' + esc(p.name) + ', growing up \u2014 dated, captioned, and only ever on your phone. Part of Pro \u2014 one payment, no subscription.</p>' +
-      '<button class="btn primary" data-act="goto-pro">See Pro</button></div>';
-  } else {
+  h += '<div class="sec-title">Photo journal</div>';
     if (myPhotos.length) h += photoGridHTML(myPhotos);
     else h += '<div class="card"><p class="small muted" style="margin:2px">No photos yet. Take its first portrait \u2014 the timeline starts here.</p></div>';
     h += '<div style="display:flex;gap:10px;margin-top:12px"><button class="btn primary" style="flex:1" data-act="photo-pick" data-id="' + p.id + '">' + ic('image', 18) + ' Add photo</button>' +
       '<button class="btn ghost" style="flex:1" data-act="photo-cam" data-id="' + p.id + '">' + ic('camera', 18) + ' Take photo</button></div>';
-  }
   h += '<div class="sec-title">Care history</div>';
   if (hist.length) h += '<div class="card">' + hist.slice(0, 30).map(e => {
     const ty = e.taskId ? typeOf(S.tasks.find(t => t.id === e.taskId) || {type: e.type}) : {name: e.typeName || 'Care', icon: e.typeIcon || 'leaf'};
@@ -811,12 +768,11 @@ function taskForm(plantId, tk){
   const isNew = !tk;
   tk = tk || {type:'water', everyDays:7, remind:true, lastDone:null};
   formState.taskDays = tk.everyDays;
-  const types = BUILTIN.concat(pro ? S.customTypes : []);
+  const types = BUILTIN.concat(S.customTypes);
   openSheet('<h2>' + (isNew ? 'Add a care schedule' : 'Edit schedule') + '</h2>' +
     '<div class="field"><label>Care type</label><div style="display:flex;gap:7px;flex-wrap:wrap" id="type-chips">' +
       types.map(t => '<button class="chipbtn' + (tk.type === t.id ? ' sel' : '') + '" data-act="type-chip" data-id="' + t.id + '">' + ic(t.icon, 16) + esc(t.name) + '</button>').join('') +
-      (pro ? '<button class="chipbtn" data-act="custom-type" data-id="' + plantId + '">' + ic('plus', 16) + ' Custom\u2026</button>'
-           : '<button class="chipbtn" data-act="goto-pro">' + ic('lock', 15) + ' Custom types are Pro</button>') + '</div></div>' +
+      '<button class="chipbtn" data-act="custom-type" data-id="' + plantId + '">' + ic('plus', 16) + ' Custom\u2026</button>' +'</div></div>' +
     '<div class="field"><label>How often</label><div class="stepper"><button data-act="step" data-id="taskDays:-1" aria-label="Fewer days">' + '\u2212' + '</button><div class="val num" id="f-task-val">Every ' + tk.everyDays + (tk.everyDays === 1 ? ' day' : ' days') + '</div><button data-act="step" data-id="taskDays:1" aria-label="More days">+</button></div></div>' +
     '<div class="field"><label for="f-lastdone">Last done</label><input type="date" id="f-lastdone" value="' + (tk.lastDone ? new Date(tk.lastDone).toISOString().slice(0, 10) : '') + '">' +
       '<div class="hint">Leave empty if it hasn\u2019t been done yet \u2014 the clock starts today, and it comes due after the interval above.</div></div>' +
@@ -946,29 +902,17 @@ function doRestore(o){
   save(); closeSheet(); go('plants'); toast('Backup restored', true);
 }
 
-function proSource(){
-  if (window.__billing && window.__billing.owned) return 'store';
-  return null;
-}
-/* Effective Pro = App Store purchase only on iOS. Promo-code entry never
-   ships on iOS (Jim's 2026-12-02 ruling), so S.promo stays pinned null and
-   no promo grant path exists on this platform. */
+function proSource(){ return 'store'; }
+/* FULL EDITION (2026-12-17): $0.99 paid-upfront — pro is pinned true;
+   no purchase, restore, or promo flow exists in this build. */
 function refreshPro(){
-  const eff = !!((window.__billing && window.__billing.owned));
-  if (eff !== pro) { pro = eff; try { localStorage.setItem(PROKEY, pro ? '1' : '0'); } catch(e) {} }
+  pro = true;
+  try { localStorage.setItem(PROKEY, '1'); } catch(e) {}
 }
 
-/* ================= billing glue ================= */
-window.__billing = null;
-window.__onBilling = function(s){
-  try {
-    window.__billing = (typeof s === 'string') ? JSON.parse(s) : s;
-    refreshPro();
-    if (view === 'more' || view === 'journal' || view === 'plants') render();
-    else { document.getElementById('hdr-pro').textContent = pro ? 'PRO' : 'FREE'; }
-  } catch(e) {}
-};
-function billingRefresh(){ try { if (window.BillingBridge) { BillingBridge.refresh(); window.__onBilling(BillingBridge.getState()); } } catch(e) {} }
+/* ================= billing glue: removed (full edition) ================= */
+window.__onBilling = function(){};
+function billingRefresh(){}
 
 /* ================= actions ================= */
 /* Flexible logging (2026-11-18): care is logged for the day it actually
@@ -1062,7 +1006,6 @@ document.addEventListener('click', e => {
     case 'close-sheet': closeSheet(); break;
     case 'goto-pro': closeSheet(); go('more'); setTimeout(() => { const c = document.getElementById('procard'); if (c) c.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 60); break;
     case 'add-plant': {
-      if (!pro && activePlants().length >= FREE_PLANTS) { toast('Free holds ' + FREE_PLANTS + ' plants \u2014 Pro is unlimited'); go('more'); break; }
       plantForm(null); break; }
     case 'edit-plant': plantForm(plantById(id)); break;
     case 'open-plant': go('plant', id); break;
@@ -1146,9 +1089,9 @@ document.addEventListener('click', e => {
     case 'hist-del': S.log = S.log.filter(x => x.id !== id); save(); toast('Entry deleted'); render(); break;
     case 'enable-notifs': nb('requestNotifs', null); setTimeout(render, 600); break;
     case 'theme': S.settings.theme = id; document.documentElement.dataset.theme = id; save(); render(); break;
-    case 'export-csv': if (!pro) { toast('CSV export is part of Pro'); go('more'); } else exportCSV(); break;
-    case 'backup': if (!pro) { toast('Backup is part of Pro'); go('more'); } else backupAll(); break;
-    case 'restore': if (!pro) { toast('Restore is part of Pro'); go('more'); } else document.getElementById('file-restore').click(); break;
+    case 'export-csv': exportCSV(); break;
+    case 'backup': backupAll(); break;
+    case 'restore': document.getElementById('file-restore').click(); break;
     case 'do-restore': if (window.__pendingRestore) { doRestore(window.__pendingRestore); window.__pendingRestore = null; } break;
     case 'erase-all': confirmSheet('Erase everything?', 'Every plant, schedule, care entry and journal photo stored in ThumbLog on this phone will be deleted. This cannot be undone.', 'Erase all data', 'do-erase', ''); break;
     case 'do-erase': {
@@ -1156,9 +1099,7 @@ document.addEventListener('click', e => {
       try { localStorage.removeItem(KEY); localStorage.removeItem(PROKEY); } catch(e) {}
       S = seed(); save(); refreshPro(); closeSheet(); go('today'); toast('Everything erased'); break; }
     case 'back-plant': go(plantReturn); break;
-    case 'buy': try { if (window.BillingBridge) BillingBridge.buy(); else toast('Checkout needs the App Store'); } catch(e) { toast('Checkout unavailable here'); } break;
-    case 'restore-purchase': try { if (window.BillingBridge && BillingBridge.restore) BillingBridge.restore(); } catch(e) {} billingRefresh(); toast('Purchase status refreshed'); break;
-  }
+      }
 });
 
 /* ================= tab bar / fab / init ================= */
@@ -1167,7 +1108,7 @@ document.getElementById('tabbar').innerHTML = TABS.map(x =>
   '<button data-act="nav" data-id="' + x[0] + '" data-go="' + x[0] + '"><span class="nb">' + ic(x[1], 22) + '</span>' + x[2] + '</button>').join('');
 const $fab = document.getElementById('fab');
 $fab.innerHTML = ic('plus', 19) + ' Add plant';
-$fab.addEventListener('click', () => { if (!pro && activePlants().length >= FREE_PLANTS) { toast('Free holds ' + FREE_PLANTS + ' plants \u2014 Pro is unlimited'); go('more'); } else plantForm(null); });
+$fab.addEventListener('click', () => { plantForm(null); });
 document.documentElement.dataset.theme = S.settings.theme || 'dark';
 go('home');
 billingRefresh();
